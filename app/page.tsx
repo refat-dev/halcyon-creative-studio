@@ -6,6 +6,8 @@ import Link from "next/link";
 import Collaborators from "@/components/Collaborators";
 import CaseCard from "@/components/CaseCard";
 import { cases, clients, services, team } from "@/lib/content";
+import Photo from "@/components/Photo";
+import { teamPhotos } from "@/lib/images";
 
 export default function Home() {
   return (
@@ -59,7 +61,7 @@ export default function Home() {
 
       <section className="sec team-teaser">
         <h2 className="h2" data-split>Small team. Big output.</h2>
-        <div className="faces" data-reveal="stagger">{team.map((m) => <span key={m.name} title={`${m.name} — ${m.role}`} style={{ background: m.color, color: m.color === "#111111" || m.color === "#2B3BFF" ? "#fff" : "#111" }}>{m.name.split(" ").map((x) => x[0]).join("")}</span>)}</div>
+        <div className="faces" data-reveal="stagger">{team.map((m) => <span key={m.name} title={`${m.name} — ${m.role}`} style={{ background: m.color }}><Photo img={teamPhotos[m.name]} w={168} ratio={1} sizes="84px" /></span>)}</div>
         <Link href="/about" className="pill">Meet the studio →</Link>
       </section>
     </>

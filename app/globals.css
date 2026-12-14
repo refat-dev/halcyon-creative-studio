@@ -151,3 +151,17 @@ em { font-family: "Instrument Serif", serif; font-style: italic; }
 
 html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .menu { transition: none; } }
+
+/* ---------- Photography (Unsplash, see lib/images.ts) ---------- */
+.case-photo { position: absolute; inset: 0; transition: transform 1.2s var(--ease); }
+.case:hover .case-photo { transform: scale(1.06); }
+.case-art::after, .case-hero::after, .next-case.has-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 35%, rgba(0,0,0,.6)); pointer-events: none; }
+.case-art .case-client, .case-hero b { z-index: 1; color: #fff; }
+.case-art .case-go { z-index: 1; }
+.next-case.has-photo { position: relative; overflow: hidden; color: #fff !important; }
+.next-case.has-photo > span, .next-case.has-photo > b { position: relative; z-index: 1; }
+.faces span { overflow: hidden; }
+.avatar { overflow: hidden; }
+.studio-photos { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; margin-top: 60px; }
+.studio-photos div { border-radius: 22px; overflow: hidden; }
+@media (max-width: 760px) { .studio-photos { grid-template-columns: 1fr; } }

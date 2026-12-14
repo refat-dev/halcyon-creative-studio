@@ -52,3 +52,23 @@ cp .env.example .env
 npm run dev        # http://localhost:3006
 npm run build && npm start
 ```
+
+## Photography
+
+All photos are free images from [Unsplash](https://unsplash.com), used under the [Unsplash License](https://unsplash.com/license) and served from the Unsplash CDN in WebP/AVIF with responsive `srcset` and lazy loading. They are listed in `lib/images.ts`; replace the ids there to use your own photos.
+
+| Image | Photographer (Unsplash) | File |
+|---|---|---|
+| Person using a banking app on a smartphone | [@freestocks](https://unsplash.com/@freestocks) | [image](https://images.unsplash.com/photo-1526045612212-70caf35c14df) |
+| Brown paper coffee bag on a white table | [@withmahdy](https://unsplash.com/@withmahdy) | [image](https://images.unsplash.com/photo-1695245503558-5cdb37f49092) |
+| Two people riding kick scooters through the city | [@marulla](https://unsplash.com/@marulla) | [image](https://images.unsplash.com/photo-1559305268-41f546f187a0) |
+| Calm white room with a tree at its centre | [@rawkkim](https://unsplash.com/@rawkkim) | [image](https://images.unsplash.com/photo-1648775507324-b48dd3791fa5) |
+| Colourful illuminated archway at night with people | [@winstonchen](https://unsplash.com/@winstonchen) | [image](https://images.unsplash.com/photo-1773294904410-5df5a799cdf1) |
+| The Halcyon team collaborating in a sunlit studio | [@sableflow](https://unsplash.com/@sableflow) | [image](https://images.unsplash.com/photo-1681949287382-052ea3954a51) |
+| Team gathered around a table during a workshop | [@emily_webster](https://unsplash.com/@emily_webster) | [image](https://images.unsplash.com/photo-1560831340-b9679dc9e9f0) |
+| Portrait of Mia Laurent | [@fresh_studio](https://unsplash.com/@fresh_studio) | [image](https://images.unsplash.com/photo-1589729132389-8f0e0b55b91e) |
+| Portrait of Kenji Ito | [@nartan](https://unsplash.com/@nartan) | [image](https://images.unsplash.com/photo-1624395213043-fa2e123b2656) |
+| Portrait of Zara Okoye | [@nolanrmanning](https://unsplash.com/@nolanrmanning) | [image](https://images.unsplash.com/photo-1662850886700-4ec19bd30d11) |
+| Portrait of Lukas Brandt | [@dmumma](https://unsplash.com/@dmumma) | [image](https://images.unsplash.com/photo-1568316674077-d72ee56de61c) |
+| Portrait of Priya Nair | [@oricasas](https://unsplash.com/@oricasas) | [image](https://images.unsplash.com/photo-1463335361701-e90f4c5045d0) |
+| Portrait of Tomás Ruiz | [@ernestflowerss](https://unsplash.com/@ernestflowerss) | [image](https://images.unsplash.com/photo-1791573454554-97062d350ab0) |
