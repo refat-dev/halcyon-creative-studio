@@ -13,7 +13,7 @@ export function photoUrl(img: Photo, w: number, h?: number) {
 
 /** Case-study key visuals, keyed by case slug. */
 export const casePhotos: Record<string, Photo> = {
-  "kora-banking": p("1526045612212-70caf35c14df", "Person using a banking app on a smartphone", "freestocks"),
+  "kora-banking": p("1605165566807-508fb529cf3e", "Person holding a smartphone with a banking app", "dunc_in"),
   "fieldwork-coffee": p("1695245503558-5cdb37f49092", "Brown paper coffee bag on a white table", "withmahdy"),
   "orbit-mobility": p("1559305268-41f546f187a0", "Two people riding kick scooters through the city", "marulla"),
   "aster-health": p("1648775507324-b48dd3791fa5", "Calm white room with a tree at its centre", "rawkkim"),

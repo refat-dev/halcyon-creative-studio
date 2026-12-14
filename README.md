@@ -59,7 +59,7 @@ All photos are free images from [Unsplash](https://unsplash.com), used under the
 
 | Image | Photographer (Unsplash) | File |
 |---|---|---|
-| Person using a banking app on a smartphone | [@freestocks](https://unsplash.com/@freestocks) | [image](https://images.unsplash.com/photo-1526045612212-70caf35c14df) |
+| Person holding a smartphone with a banking app | [@dunc_in](https://unsplash.com/@dunc_in) | [image](https://images.unsplash.com/photo-1605165566807-508fb529cf3e) |
 | Brown paper coffee bag on a white table | [@withmahdy](https://unsplash.com/@withmahdy) | [image](https://images.unsplash.com/photo-1695245503558-5cdb37f49092) |
 | Two people riding kick scooters through the city | [@marulla](https://unsplash.com/@marulla) | [image](https://images.unsplash.com/photo-1559305268-41f546f187a0) |
 | Calm white room with a tree at its centre | [@rawkkim](https://unsplash.com/@rawkkim) | [image](https://images.unsplash.com/photo-1648775507324-b48dd3791fa5) |
