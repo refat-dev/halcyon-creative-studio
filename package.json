@@ -2,8 +2,13 @@
   "name": "halcyon-studio",
   "version": "1.0.0",
   "private": true,
-  "description": "Halcyon Studio — creative agency website. Next.js + TypeScript + GSAP (ScrollTrigger) + SplitType + Lenis.",
-  "scripts": { "dev": "next dev -p 3006", "build": "next build", "start": "next start -p ${PORT:-3006}" },
+  "description": "Halcyon Studio \u2014 creative agency website. Next.js + TypeScript + GSAP (ScrollTrigger) + SplitType + Lenis.",
+  "scripts": {
+    "dev": "next dev -p 3006",
+    "build": "next build",
+    "start": "next start -p ${PORT:-3006}",
+    "build:pages": "node scripts/next-pages-build.mjs /halcyon-creative-studio"
+  },
   "dependencies": {
     "@fontsource/inter": "^5.0.0",
     "@fontsource/instrument-serif": "^5.0.0",
@@ -14,5 +19,10 @@
     "react-dom": "18.3.1",
     "split-type": "^0.3.4"
   },
-  "devDependencies": { "@types/node": "^20.14.0", "@types/react": "^18.3.3", "@types/react-dom": "^18.3.0", "typescript": "^5.5.0" }
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.5.0"
+  }
 }
