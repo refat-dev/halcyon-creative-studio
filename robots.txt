@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://refat-dev.github.io/halcyon-creative-studio/sitemap.xml
