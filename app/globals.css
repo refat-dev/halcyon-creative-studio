@@ -1,0 +1,153 @@
+/* =========================================================
+   Halcyon Studio — paper / ultramarine / ink
+   Instrument Serif display + Inter
+   ========================================================= */
+:root { --paper: #f3f1ec; --ink: #111; --blue: #2b3bff; --orange: #ff6a3d; --lime: #c6ff4a; --muted: #6f6b63; --line: #dcd8cf; --ease: cubic-bezier(.2, .8, .2, 1); --pad: clamp(20px, 4vw, 56px); }
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+body { margin: 0; font: 400 17px/1.55 Inter, system-ui, sans-serif; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+::selection { background: var(--blue); color: #fff; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 16px; z-index: 999; background: var(--ink); color: #fff; padding: 8px 14px; }
+h1, h2, h3 { font-weight: 400; margin: 0; }
+em { font-family: "Instrument Serif", serif; font-style: italic; }
+.h1 { font: 400 clamp(3rem, 8vw, 8rem)/.95 "Instrument Serif", serif; letter-spacing: -.02em; max-width: 14ch; }
+.h2 { font: 400 clamp(2.4rem, 5vw, 4.6rem)/1 "Instrument Serif", serif; letter-spacing: -.015em; }
+.h3 { font: 500 1.1rem Inter; text-transform: uppercase; letter-spacing: .08em; margin: 50px 0 16px; color: var(--muted); }
+.eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin: 0 0 18px; }
+.muted { color: var(--muted); } .lead { font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.45; } .center { text-align: center; }
+.line-mask { display: block; overflow: hidden; padding-bottom: .06em; }
+.sec { padding: clamp(80px, 11vw, 160px) var(--pad); } .page-top { padding-top: 180px; }
+.sec-head { display: grid; gap: 12px; margin-bottom: 50px; }
+
+/* Pills */
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 60px; border: 1px solid var(--ink); font-weight: 500; transition: background .35s, color .35s; will-change: transform; }
+.pill:hover { background: var(--ink); color: var(--paper); }
+.pill-dark { background: var(--blue); border-color: var(--blue); color: #fff; } .pill-dark:hover { background: var(--ink); border-color: var(--ink); }
+.pill-lg { padding: 20px 34px; font-size: 1.15rem; } .pill:disabled { opacity: .6; }
+
+/* Header */
+.hdr { position: fixed; inset: 0 0 auto; z-index: 60; display: flex; align-items: center; justify-content: space-between; padding: 22px var(--pad); transition: transform .6s var(--ease), background .4s, padding .4s; }
+.hdr-solid .hdr { background: rgba(243,241,236,.85); backdrop-filter: blur(12px); padding-block: 14px; }
+.hdr-hide .hdr { transform: translateY(-110%); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.15rem; } .brand em { font-weight: 400; margin-left: 3px; color: var(--blue); }
+.brand-mark { width: 22px; height: 22px; border-radius: 50%; background: var(--blue); box-shadow: inset 0 0 0 6px var(--blue), inset 0 0 0 11px var(--paper); transition: transform .6s var(--ease); } .brand:hover .brand-mark { transform: rotate(180deg) scale(1.15); }
+.hdr-nav { display: flex; gap: 34px; }
+.hdr-nav a span { display: inline-block; position: relative; overflow: hidden; vertical-align: top; }
+.hdr-nav a span::after { content: attr(data-hover); position: absolute; left: 0; top: 100%; color: var(--blue); }
+.hdr-nav a span { transition: transform .45s var(--ease); } .hdr-nav a:hover span { transform: translateY(-100%); }
+.hdr-nav a.on { color: var(--blue); }
+.hdr-right { display: flex; gap: 10px; align-items: center; }
+.burger { width: 46px; height: 46px; border-radius: 50%; background: var(--ink); display: grid; place-content: center; gap: 6px; position: relative; z-index: 70; }
+.burger span { width: 18px; height: 1.5px; background: #fff; transition: transform .5s var(--ease); }
+.burger.x span:first-child { transform: translateY(3.75px) rotate(45deg); } .burger.x span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+.menu { position: fixed; inset: 0; z-index: 65; background: var(--blue); color: #fff; clip-path: circle(0% at calc(100% - 70px) 45px); transition: clip-path .9s var(--ease); display: flex; flex-direction: column; justify-content: center; padding: var(--pad); }
+.menu.open { clip-path: circle(150% at calc(100% - 70px) 45px); }
+.menu nav { display: flex; flex-direction: column; }
+.menu nav a { font: 400 clamp(3rem, 9vw, 7rem)/1.05 "Instrument Serif"; transform: translateY(60px); opacity: 0; transition: transform .8s var(--ease), opacity .8s, color .3s; } .menu.open nav a { transform: none; opacity: 1; }
+.menu nav a:hover { color: var(--lime); font-style: italic; } .menu sup { font: 13px Inter; margin-right: 14px; opacity: .7; }
+.menu-foot { margin-top: 40px; opacity: .8; }
+@media (max-width: 900px) { .hdr-nav, .hdr-right .pill { display: none; } }
+
+/* Page transition */
+.pt-panel { position: fixed; inset: 0; z-index: 80; background: var(--blue); display: grid; place-items: center; pointer-events: none; transform: translateY(-100%); }
+.pt-panel span { font: italic 400 clamp(3rem, 8vw, 6rem) "Instrument Serif"; color: #fff; }
+
+/* Hero (design-file concept) */
+.hero { position: relative; min-height: 100vh; padding: 170px var(--pad) 90px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
+  background-image: radial-gradient(#cfcabf 1px, transparent 1px); background-size: 26px 26px; }
+.hero-kicker { font-size: 14px; color: var(--muted); }
+.hero-title { font: 400 clamp(3.4rem, 10vw, 10.5rem)/.9 "Instrument Serif"; letter-spacing: -.03em; max-width: 12ch; position: relative; z-index: 1; }
+.hero-title em { color: var(--blue); }
+.sel { position: absolute; left: calc(var(--pad) - 14px); right: 18%; top: 31%; bottom: 33%; border: 1.5px solid var(--blue); pointer-events: none; animation: selIn 1.2s var(--ease) .4s both; }
+.sel i { position: absolute; width: 10px; height: 10px; background: #fff; border: 1.5px solid var(--blue); } .sel i:nth-child(1) { left: -6px; top: -6px; } .sel i:nth-child(2) { right: -6px; top: -6px; } .sel i:nth-child(3) { left: -6px; bottom: -6px; } .sel i:nth-child(4) { right: -6px; bottom: -6px; }
+.sel-tag { position: absolute; left: -1.5px; top: -28px; background: var(--blue); color: #fff; font-size: 11px; padding: 4px 8px; white-space: nowrap; }
+@keyframes selIn { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(-40px -20px -20px -20px); } }
+.hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-top: 40px; flex-wrap: wrap; }
+.hero-lead { max-width: 460px; font-size: 1.15rem; margin: 0; }
+.ruler { position: absolute; top: 88px; left: 0; right: 0; height: 22px; display: flex; border-bottom: 1px solid var(--line); font-size: 9px; color: var(--muted); opacity: .8; }
+.ruler span { flex: 1; border-left: 1px solid var(--line); padding-left: 3px; }
+.collab { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.cc { position: fixed; left: 0; top: 0; display: flex; align-items: flex-start; gap: 2px; } .cc span { margin-top: 14px; padding: 3px 8px; border-radius: 4px; color: #fff; font-size: 11px; white-space: nowrap; }
+.hero:not(:hover) .cc-you { opacity: 0; } .cc-you { transition: opacity .3s; }
+@media (pointer: coarse) { .cc-you { display: none; } }
+
+/* Marquee */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 26px 0; }
+.mq-track { display: flex; width: max-content; animation: mq 30s linear infinite; } .mq-track span { font: 400 clamp(2rem, 4vw, 3.4rem) "Instrument Serif"; padding: 0 30px; display: flex; align-items: center; gap: 60px; } .mq-track i { font-style: normal; color: var(--blue); font-size: .6em; }
+.marquee:hover .mq-track { animation-play-state: paused; }
+@keyframes mq { to { transform: translateX(-50%); } }
+
+/* Horizontal work */
+.hwork { overflow: hidden; padding: 100px 0; }
+.h-track { display: flex; gap: 28px; padding: 0 var(--pad); align-items: stretch; }
+.h-intro { flex: 0 0 min(380px, 80vw); display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.case { display: block; flex: 0 0 min(560px, 82vw); }
+.case-art { position: relative; aspect-ratio: 4/3; border-radius: 22px; overflow: hidden; }
+.case-big .case-art { aspect-ratio: 5/4; }
+.case-shape { position: absolute; border-radius: 50%; transition: transform 1s var(--ease); }
+.case-shape.s1 { width: 60%; aspect-ratio: 1; border: 2px solid; right: -10%; top: -15%; } .case-shape.s2 { width: 16%; aspect-ratio: 1; left: 12%; bottom: 16%; }
+.case:hover .s1 { transform: scale(1.25) rotate(20deg); } .case:hover .s2 { transform: translate(40%, -40%) scale(1.4); }
+.case-client { position: absolute; left: 26px; bottom: 20px; font: 400 clamp(2.4rem, 5vw, 4rem) "Instrument Serif"; }
+.case-go { position: absolute; right: 22px; top: 22px; width: 54px; height: 54px; border-radius: 50%; background: #fff; color: #111; display: grid; place-items: center; font-size: 22px; transform: scale(0) rotate(-90deg); transition: transform .6s var(--ease); }
+.case:hover .case-go { transform: none; }
+.case-meta { display: flex; justify-content: space-between; gap: 16px; padding-top: 14px; } .case-meta h3 { font-size: 1.1rem; font-weight: 500; } .case-meta p { margin: 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 899px) { .h-track { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 20px; } .case, .h-intro { scroll-snap-align: start; } }
+
+/* Manifesto (blur-in pinned) */
+.manifesto { min-height: 100vh; display: grid; place-items: center; padding: 0 var(--pad); background: var(--ink); color: var(--paper); }
+.manifesto p { font: 400 clamp(2rem, 4.6vw, 4.4rem)/1.12 "Instrument Serif"; max-width: 1200px; margin: 0; }
+
+/* Services list */
+.svc-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.svc-list a { display: grid; grid-template-columns: 60px 1fr 1.4fr 40px; gap: 20px; align-items: center; padding: 32px 0; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; transition: color .4s, padding .5s var(--ease); }
+.svc-list a::before { content: ""; position: absolute; inset: 0; background: var(--blue); transform: scaleY(0); transform-origin: bottom; transition: transform .5s var(--ease); z-index: -1; }
+.svc-list li { position: relative; z-index: 0; } .svc-list a:hover { color: #fff; padding-inline: 20px; } .svc-list a:hover::before { transform: none; } .svc-list a:hover .muted { color: #dfe2ff; }
+.svc-list b { font: 400 clamp(1.8rem, 3vw, 2.8rem) "Instrument Serif"; } .n { font-size: 13px; color: var(--muted); } .arr { font-size: 22px; transition: transform .4s; } a:hover .arr { transform: rotate(-45deg); }
+@media (max-width: 760px) { .svc-list a { grid-template-columns: 40px 1fr 30px; } .svc-list a .muted { display: none; } }
+
+/* Stacked sticky process cards (P5) */
+.stack { display: grid; gap: 30px; }
+.stack-card { position: sticky; border-radius: 28px; padding: clamp(30px, 5vw, 60px); min-height: 52vh; display: grid; align-content: space-between; box-shadow: 0 -20px 60px -30px rgba(0,0,0,.3); }
+.stack-card h3 { font: 400 clamp(3rem, 8vw, 7rem)/1 "Instrument Serif"; } .stack-card p { max-width: 520px; font-size: 1.2rem; } .stack-card .n { color: inherit; opacity: .7; }
+
+.team-teaser { text-align: center; display: grid; justify-items: center; gap: 34px; }
+.faces { display: flex; } .faces span { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; margin-left: -14px; border: 3px solid var(--paper); transition: transform .4s var(--ease); } .faces span:hover { transform: translateY(-10px) scale(1.08); z-index: 1; }
+
+/* Work page */
+.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px 30px; margin-top: 80px; } .work-grid .case { flex: none; } .work-grid .case-big { grid-column: span 2; } .work-grid .case-big .case-art { aspect-ratio: 21/9; }
+@media (max-width: 760px) { .work-grid { grid-template-columns: 1fr; } .work-grid .case-big { grid-column: auto; } .work-grid .case-big .case-art { aspect-ratio: 4/3; } }
+.case-facts { display: flex; gap: 60px; flex-wrap: wrap; margin-top: 50px; } .case-facts b { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 500; }
+.case-hero { position: relative; height: 70vh; margin: 0 var(--pad); border-radius: 26px; overflow: hidden; } .case-hero b { position: absolute; left: 40px; bottom: 30px; font: 400 clamp(4rem, 12vw, 11rem) "Instrument Serif"; }
+.case-text { max-width: 900px; } .outcomes { list-style: none; padding: 0; } .outcomes li { font: 400 clamp(1.6rem, 3vw, 2.4rem) "Instrument Serif"; padding: 20px 0; border-bottom: 1px solid var(--line); } .outcomes li::before { content: "✳ "; color: var(--blue); }
+.next-case { display: grid; place-items: center; text-align: center; min-height: 60vh; margin: 0 var(--pad) 40px; border-radius: 26px; transition: transform .6s var(--ease); } .next-case b { font: 400 clamp(2.4rem, 6vw, 5.4rem) "Instrument Serif"; display: block; } .next-case:hover { transform: scale(.985); }
+
+/* Services page */
+.svc-blocks { margin: 80px 0; } .svc-block { display: grid; grid-template-columns: 80px 1.5fr 1fr; gap: 30px; padding: 50px 0; border-top: 1px solid var(--line); } .svc-block ul { list-style: none; padding: 0; margin: 0; } .svc-block li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 760px) { .svc-block { grid-template-columns: 1fr; } }
+
+/* About */
+.about-cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 50px; margin-top: 60px; } .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 80px 0 0; border-top: 1px solid var(--line); } .stats div { padding: 26px 0; } .stats dt { color: var(--muted); font-size: 14px; } .stats dd { margin: 0; font: 400 clamp(3rem, 6vw, 5.5rem) "Instrument Serif"; }
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 50px; } .avatar { aspect-ratio: 4/5; border-radius: 20px; display: grid; place-items: center; font: 400 5rem "Instrument Serif"; transition: border-radius .6s var(--ease); } .member:hover .avatar { border-radius: 50%; } .member figcaption { display: grid; margin-top: 12px; } .member span { color: var(--muted); font-size: 14px; } .member { margin: 0; }
+@media (max-width: 760px) { .about-cols, .stats { grid-template-columns: 1fr 1fr; } .team-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Contact form */
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; } @media (max-width: 900px) { .contact { grid-template-columns: 1fr; } }
+.form { display: grid; gap: 26px; } .form label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); } .form small { font-size: 12px; }
+.form input, .form textarea { border: 0; border-bottom: 1px solid #bdb8ad; background: transparent; font: 400 1.25rem Inter; padding: 10px 0; color: var(--ink); outline: none; resize: vertical; transition: border-color .3s; } .form input:focus, .form textarea:focus { border-color: var(--blue); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } fieldset { border: 0; padding: 0; margin: 0; } legend { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; } .chips button { border: 1px solid #bdb8ad; border-radius: 40px; padding: 10px 18px; transition: all .3s; } .chips button.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+.bad legend, label.bad { color: #d6402b; } .bad input, .bad textarea { border-color: #d6402b; } .hp { position: absolute; left: -9999px; } .err { color: #d6402b; min-height: 1.3em; margin: 0; }
+
+/* Footer */
+.ftr { background: var(--ink); color: var(--paper); padding: 120px var(--pad) 30px; overflow: hidden; }
+.ftr-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; } .ftr-big { font: 400 clamp(2.6rem, 6vw, 6rem)/1 "Instrument Serif"; max-width: 14ch; margin: 0; } .ftr-big em { color: var(--lime); }
+.ftr .pill { border-color: var(--paper); } .ftr .pill:hover { background: var(--paper); color: var(--ink); }
+.ftr-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 100px; font-size: 15px; } .ftr-cols b { font-weight: 500; } .ftr-cols p { color: #a5a199; } .ftr-cols a:hover { color: var(--lime); }
+.ftr-word { font: 400 clamp(6rem, 24vw, 22rem)/.8 "Instrument Serif"; letter-spacing: -.04em; margin: 60px 0 10px; color: #222; } .ftr-copy { color: #77736b; font-size: 13px; }
+@media (max-width: 760px) { .ftr-cols { grid-template-columns: 1fr 1fr; } }
+
+html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .menu { transition: none; } }
